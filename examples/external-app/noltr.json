@@ -1,0 +1,10 @@
+{
+  "title": "방명록 예시",
+  "description": "외부 게임 예시: 방문할 때마다 숫자가 올라갑니다.",
+  "icon": "📒",
+  "tags": ["예시"],
+  "author": "noltr",
+  "port": 3000,
+  "memLimit": "128m",
+  "data": "/data"
+}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>방명록 예시</title></head>
+<body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0">
+  <main style="text-align:center">
+    <h1>📒 방명록 예시</h1>
+    <p>지금까지 <b id="n">…</b>번 방문했습니다.</p>
+  </main>
+  <script>
+    fetch("/api/visit", { method: "POST" }).then((r) => r.json()).then((d) => (document.getElementById("n").textContent = d.visits));
+  </script>
+</body>
+</html>
