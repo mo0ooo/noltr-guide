@@ -117,10 +117,11 @@ export function validateManifest(m, label = "noltr.json") {
   if (errors.length) return { errors, warnings, manifest: null };
   const manifest = {
     title: m.title,
-    description: m.description ?? "",
+    // 비어 있으면 넣지 않는다(빈 문자열은 목록을 다시 검사할 때 거부된다).
+    ...(m.description !== undefined ? { description: m.description } : {}),
     icon: m.icon ?? "🎮",
     tags: m.tags ?? [],
-    author: m.author ?? "",
+    ...(m.author !== undefined ? { author: m.author } : {}),
     port,
     memLimit,
     ...(m.data ? { data: m.data } : {}),
